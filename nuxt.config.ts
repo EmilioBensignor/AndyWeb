@@ -80,6 +80,7 @@ export default defineNuxtConfig({
     enabled: false,
   },
   image: {
+    quality: 80,
     provider: process.env.VERCEL ? 'vercel' : 'none',
     domains: ['qbokejuhfietvfmcekaw.supabase.co'],
     screens: {

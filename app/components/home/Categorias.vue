@@ -10,7 +10,7 @@
             class="group flex justify-between items-center gap-4 md:gap-8 border-t border-dark/15 pointer-fine:group-hover/list:opacity-30 pointer-fine:hover:opacity-100! transition-opacity duration-300 lg:pr-16 py-6 md:py-10"
             @pointerenter="activeIndex = index" @focus="activeIndex = index">
             <div v-if="categoria.imagen" class="size-20 shrink-0 pointer-fine:hidden overflow-hidden">
-              <img :src="categoria.imagen" :alt="`${categoria.nombre}, obra de Andy Loisch`" loading="lazy" decoding="async" class="size-full object-cover" :style="foco(categoria.recorte)">
+              <NuxtImg :src="categoria.imagen" :alt="`${categoria.nombre}, obra de Andy Loisch`" width="160" loading="lazy" decoding="async" class="size-full object-cover" :style="foco(categoria.recorte)" />
             </div>
             <div class="min-w-0 flex-1 flex flex-col lg:flex-row lg:justify-between lg:items-center gap-2 lg:gap-8">
               <h3 class="min-w-0 font-serif text-4xl sm:text-5xl md:text-7xl xl:text-8xl font-light leading-none tracking-tight group-hover:text-primary transition-[color,translate] duration-300 ease-out pointer-fine:group-hover:translate-x-4">{{ categoria.nombre }}</h3>
@@ -27,7 +27,7 @@
           :class="activeIndex === index ? 'opacity-100 scale-100' : 'opacity-0 scale-90'">
           <div class="max-w-full max-h-full overflow-hidden shadow-[0_24px_30px_-10px_rgba(25,25,25,0.35)]"
             :style="{ aspectRatio: categoria.recorte?.aspect || categoria.aspect, [(categoria.recorte?.aspect || categoria.aspect) >= 1 ? 'width' : 'height']: '100%' }">
-            <img :src="categoria.imagen" alt="" decoding="async" class="size-full object-cover" :style="foco(categoria.recorte)">
+            <NuxtImg :src="categoria.imagen" alt="" width="900" loading="lazy" decoding="async" class="size-full object-cover" :style="foco(categoria.recorte)" />
           </div>
         </div>
       </template>

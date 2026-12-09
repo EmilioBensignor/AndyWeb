@@ -5,7 +5,7 @@
       <article class="max-w-sitio grid grid-cols-1 lg:grid-cols-2 items-start gap-10 lg:gap-20 mx-auto">
         <div class="flex flex-col gap-4">
           <NuxtImg :src="obra.imagenes[activa]" sizes="100vw lg:50vw" :alt="`${obra.titulo}, ${categoria.singular.toLowerCase()} de Andy Loisch${activa ? `, foto ${activa + 1}` : ''}`"
-            decoding="async" fetchpriority="high" class="w-auto max-w-full max-h-[78dvh] shadow-[0_24px_40px_-16px_rgba(25,25,25,0.4)]" />
+            :width="activa ? undefined : Math.round(obra.proporcion * 3000)" :height="activa ? undefined : 3000" decoding="async" fetchpriority="high" class="w-auto max-w-full max-h-[78dvh] shadow-[0_24px_40px_-16px_rgba(25,25,25,0.4)]" />
           <ul v-if="obra.imagenes.length > 1" class="flex flex-wrap gap-3" aria-label="Fotos de la obra">
             <li v-for="(url, index) in obra.imagenes" :key="url">
               <button type="button" class="size-16 md:size-20 block border-2 rounded-sm active:scale-95 transition-[border-color,scale] duration-200 cursor-pointer overflow-hidden"

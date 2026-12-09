@@ -62,7 +62,7 @@ export function formatPrecio(precio, moneda = 'USD') {
 
 export function descripcionDeFicha(obra) {
   return [
-    obra.descripcion && obra.descripcion.trim().replace(/\.?$/, '.'),
+    obra.descripcion ? obra.descripcion.trim().replace(/\.?$/, '.') : `${obra.titulo}, pieza única hecha a mano por Andy Loisch en Buenos Aires.`,
     obra.medidas && `${obra.medidas}.`,
     obra.vendida ? 'Vendida.' : obra.precio == null ? 'Consultá el precio.' : `${formatPrecio(obra.precio, monedaDe(obra))}.`,
   ].filter(Boolean).join(' ')

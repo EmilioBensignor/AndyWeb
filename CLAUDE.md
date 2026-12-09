@@ -175,7 +175,7 @@ Storage: bucket `obras-imagenes` (host en `image.domains`). Las columnas `vendid
 |---|---|---|
 | `SUPABASE_URL` | `.env`, Vercel | `@nuxtjs/supabase` |
 | `SUPABASE_KEY` | `.env`, Vercel | Anon key de `@nuxtjs/supabase` |
-| `NUXT_PUBLIC_GA_ID` | Vercel (falta) | GA4 `G-XXXX`. Sin ella no se carga nada |
+| `NUXT_PUBLIC_GA_ID` | Vercel, Production | GA4 `G-VYDKHHJCXY` (flujo "Andy Web"). Sin ella no se carga nada |
 | `VERCEL` | la pone Vercel | Si existe, `@nuxt/image` usa el provider `vercel`; si no, `none` |
 | `BLOB_READ_WRITE_TOKEN`, `VERCEL_OIDC_TOKEN` | `.env.local` (`vercel env pull`) | El código no las lee: el token de Blob sirve solo para subir videos |
 
@@ -183,9 +183,9 @@ Nuxt lee `.env` en dev; `.env.local` es la copia de `vercel env pull` y no la ca
 
 ## Assets externos
 
-- Videos del hero en Vercel Blob (`constants/HERO_VIDEO.js`): `videos/hero/Andy-Loisch-Textil-Art-{Mobile,Desktop}-v2.mp4` y el poster `-Desktop-v2.png`. Mobile hasta 767px.
+- Videos del hero en Vercel Blob (`constants/HERO_VIDEO.js`): `videos/hero/Andy-Loisch-Textil-Art-{Mobile,Desktop}-v2.mp4`; el poster es `public/images/home/Hero-Poster-Andy-Loisch.webp` (el PNG de Blob pesaba 790 KB). Mobile hasta 767px.
 - Originales en `../andy-videos-originales/hero/`: los recortados a 4 s (`Desktop`, `DesktopXL`, `Mobile`, `Tablet` en `.mp4`, con un `.png` de poster cada uno) y los originales sin recortar en `sin-recorte/`. `public/videos` está en `.gitignore`.
-- Fotos de obras e inspiraciones en Supabase Storage, servidas con `<NuxtImg>` (en Vercel, optimizador de Vercel con AVIF y cache en el edge). Excepción: `HomeCategorias` usa `<img>` directo.
+- Fotos de obras e inspiraciones en Supabase Storage, servidas con `<NuxtImg>` (en Vercel, optimizador de Vercel con AVIF y cache en el edge).
 - Locales en `public/images/`: `home/` (bastidor, foto de Andy para la polaroid y el `Person` del schema, og:image), `backgrounds/` (tela de fondo desktop y mobile, `Textura-1` a `4`), `Andy-Loisch-Logo.svg`. `public/images/obras/Tejido-Andy-Loisch.webp` y `Textil-Andy-Loisch.webp` no se usan.
 - Fuentes por `@nuxt/fonts` (Google): Fraunces, Figtree, Caveat, Bricolage Grotesque.
 
