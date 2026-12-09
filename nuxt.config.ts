@@ -21,12 +21,13 @@ export default defineNuxtConfig({
     redirect: false,
   },
   fonts: {
+    processCSSVariables: true,
     defaults: {
       weights: [400, 500, 600],
     },
     families: [
-      { name: 'Figtree', provider: 'google', weights: [400, 500, 600], global: true },
-      { name: 'Fraunces', provider: 'google', weights: ['100 900'], global: true },
+      { name: 'Figtree', provider: 'google', weights: [400, 500, 600], styles: ['normal'] },
+      { name: 'Fraunces', provider: 'google', weights: ['100 900'], styles: ['normal'] },
       { name: 'Bricolage Grotesque', provider: 'google', weights: ['200 800'], global: true },
       { name: 'Caveat', provider: 'google', weights: ['400 700'], global: true },
     ],
