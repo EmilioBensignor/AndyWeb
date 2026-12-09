@@ -1,142 +1,100 @@
 <template>
-    <DefaultSection
-        class="bg-[url('/images/backgrounds/Textura-Andy-Loisch.png')] bg-cover bg-center bg-no-repeat pt-20 md:pt-32 xl:pt-44 2xl:pt-52 px-5 md:px-10 xl:px-20 2xl:px-32 pb-72">
-        <DefaultContent class="flex flex-col items-center gap-4 md:gap-5 xl:gap-8">
-            <div class="flex flex-col items-center gap-2 md:gap-3 xl:gap-4">
-                <DefaultH1>INSPIRACIONES</DefaultH1>
-                <p class="text-center text-xs md:text-base xl:text-2xl 2xl:text-[2rem]">
-                    VIAJO, DESCUBRO, OBSERVO Y CAPTURO
-                </p>
+  <div class="min-h-dvh bg-tela text-dark">
+    <LayoutSiteHeader />
+    <main class="gutter pt-32 md:pt-44 pb-24 md:pb-36">
+      <div class="max-w-sitio mx-auto">
+        <header class="flex flex-col gap-10 md:gap-14">
+          <div class="flex flex-col xl:flex-row xl:justify-between xl:items-end gap-5 xl:gap-16">
+            <h1 class="xl:shrink-0 font-serif text-5xl iph:text-6xl sm:text-7xl md:text-8xl mac:text-7xl font-light leading-[0.9] tracking-tight wrap-break-word">Inspiraciones</h1>
+            <p class="text-lg md:text-xl leading-relaxed">Viajo, descubro, observo y capturo. De acá salen las obras: texturas, colores y referencias.</p>
+          </div>
+          <div v-if="data.colores.length" class="flex flex-col items-center relative border-y border-dark/15 py-11">
+            <div class="max-md:max-w-57 flex flex-wrap justify-center gap-x-3 md:gap-x-5 gap-y-4" role="group" aria-label="Filtrar por color">
+              <button v-for="color in data.colores" :key="color.id" type="button"
+                class="w-7 md:w-8 drop-shadow-[0_6px_6px_rgba(25,25,25,0.22)] active:scale-90 transition-[translate,scale,opacity] duration-300 ease-out cursor-pointer"
+                :class="colorActivo === color.id ? '-translate-y-2 scale-110' : colorActivo ? 'opacity-55 hover:opacity-100 hover:-translate-y-1' : 'hover:-translate-y-1'"
+                :title="color.nombre" :aria-label="color.nombre" :aria-pressed="colorActivo === color.id" @click="toggleColor(color.id)">
+                <svg class="w-full block" viewBox="0 0 28 40" aria-hidden="true">
+                  <rect x="2" y="1" width="24" height="5" rx="1.5" class="fill-madera" />
+                  <rect x="5" y="6" width="18" height="28" :fill="color.hex" />
+                  <path d="M5 10.5h18M5 15h18M5 19.5h18M5 24h18M5 28.5h18" stroke="rgb(25 25 25 / 0.14)" stroke-width="0.8" />
+                  <rect x="5" y="6" width="5" height="28" fill="rgb(255 255 255 / 0.28)" />
+                  <rect x="19" y="6" width="4" height="28" fill="rgb(25 25 25 / 0.12)" />
+                  <rect x="2" y="34" width="24" height="5" rx="1.5" class="fill-madera" />
+                  <rect x="2" y="1" width="24" height="2" rx="1" fill="rgb(255 255 255 / 0.3)" />
+                </svg>
+              </button>
             </div>
-
-            <div class="w-full md:max-w-[780px] xl:max-w-full flex flex-col items-center gap-3 md:gap-4">
-                <div
-                    class="w-full max-w-[400px] md:max-w-full flex flex-wrap justify-center md:justify-between gap-[0.625rem]">
-                    <button v-for="color in ordenarColoresPorPosicion(coloresOptions)" :key="color.value" type="button"
-                        class="w-9 h-9 md:w-10 md:h-10 xl:w-14 xl:h-14 2xl:w-[4.5rem] 2xl:h-[4.5rem] last-of-type:border last-of-type:border-light rounded-md transition-all duration-300 relative shadow-md p-1"
-                        :style="{
-                            backgroundColor: color.hex,
-                            transform: colorSeleccionado === color.value ? 'rotate(45deg)' : ''
-                        }" @click="filtrarPorColor(color)">
-                        
-                    </button>
-                </div>
-                <button v-if="colorSeleccionado" @click="limpiarFiltro"
-                    class="w-full text-sm md:text-base md:text-start xl:text-xl text-light underline transition-all hover:opacity-80">
-                    Limpiar filtro
-                </button>
+            <div class="h-9 flex items-center absolute bottom-1 left-1/2 -translate-x-1/2" aria-live="polite">
+              <button v-if="activo" type="button" class="group flex items-center gap-4 cursor-pointer" :aria-label="`Quitar filtro ${activo.nombre}`" @click="toggleColor(colorActivo)">
+                <span class="font-mano text-3xl leading-none">{{ activo.nombre }}</span>
+                <span class="size-6 flex justify-center items-center border border-dark/20 group-hover:border-primary rounded-full text-dark/50 group-hover:text-primary translate-y-1 transition-colors duration-200" aria-hidden="true">
+                  <svg class="size-2.5" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="m2 2 6 6M8 2 2 8" /></svg>
+                </span>
+              </button>
             </div>
-        </DefaultContent>
-    </DefaultSection>
+          </div>
+        </header>
 
-    <DefaultSection
-        class="min-h-[30vh] relative z-[3] gradient-two-way py-8 md:py-14 xl:py-20 2xl:py-28 px-5 md:px-10 -mt-[17rem] md:-mt-[17rem] -mb-[8rem] md:-mb-[16rem]">
-        <DefaultContent>
-            <ClientOnly>
-                <div v-if="isLoading" class="w-full flex justify-center">
-                    <div class="flex items-center">
-                        <p>Cargando inspiraciones...</p>
-                    </div>
-                </div>
-
-                <div v-else-if="inspiraciones.length === 0" class="text-center">
-                    <p>No hay inspiraciones disponibles.</p>
-                </div>
-
-                <div v-else class="flex flex-wrap justify-center gap-2 md:gap-4 xl:gap-5 2xl:gap-7">
-                    <div v-for="inspiracion in inspiraciones" :key="inspiracion.id"
-                        class="w-[48.5%] md:w-[31.25%] xl:w-[23.25%] min-h-[172px] max-h-[172px] md:min-h-[230px] md:max-h-[230px] 2xl:min-h-[300px] 2xl:max-h-[300px] border border-light">
-                        <img :src="inspiracion.imagen_url" :alt="`${inspiracion.image_url} - Andy Loisch`"
-                            class="w-full h-full object-cover" />
-                    </div>
-                </div>
-            </ClientOnly>
-        </DefaultContent>
-    </DefaultSection>
+        <template v-if="visibles.length">
+          <ul class="columns-2 md:columns-3 xl:columns-4 gap-3 md:gap-5 mt-14 md:mt-20">
+            <li v-for="(inspiracion, index) in visibles" :key="inspiracion.id" class="break-inside-avoid mb-3 md:mb-5">
+              <NuxtImg :src="inspiracion.imagen" sizes="50vw md:33vw xl:25vw" :alt="`Inspiración de Andy Loisch${nombresDeColores(inspiracion)}`" width="1000" height="1333"
+                :loading="index < 8 ? 'eager' : 'lazy'" decoding="async" class="w-full h-auto block bg-dark/5 rounded-sm" />
+            </li>
+          </ul>
+          <div v-if="visibles.length < filtradas.length" class="flex justify-center mt-12 md:mt-16">
+            <button type="button" class="relative bg-dark hover:bg-primary rounded-xl shadow-[0_14px_24px_-12px_rgba(25,25,25,0.6)] text-lg text-light font-medium -rotate-1 hover:rotate-0 active:scale-[0.97] transition-[background-color,rotate,scale] duration-300 ease-out cursor-pointer px-9 py-4"
+              @click="cantidad += POR_TANDA">
+              <span class="absolute inset-1.5 border-2 border-dashed border-light/60 rounded-lg pointer-events-none" aria-hidden="true" />
+              Ver más inspiraciones
+            </button>
+          </div>
+        </template>
+        <p v-else class="max-w-[36ch] font-serif text-3xl md:text-4xl font-light leading-tight mt-16 md:mt-24">Todavía no hay inspiraciones cargadas.</p>
+      </div>
+    </main>
+    <LayoutSiteFooter />
+    <LayoutSiteCursor />
+  </div>
 </template>
 
 <script setup>
-import { useInspiracionesStore } from '~/store/inspiraciones';
-import { useColoresStore } from '~/store/colores';
+definePageMeta({ layout: false })
 
-const inspiracionesStore = useInspiracionesStore();
-const coloresStore = useColoresStore();
-const { $toast } = useNuxtApp();
+const DESCRIPTION = 'De dónde salen las obras de Andy Loisch: texturas, colores y referencias.'
 
-const isLoading = ref(false);
-const colorSeleccionado = ref(null);
+useSeoMeta({
+  title: 'Inspiraciones por color',
+  description: DESCRIPTION,
+  ogDescription: DESCRIPTION,
+})
 
-const unsubscribeCallbacks = ref({
-    inspiraciones: null,
-    colores: null
-});
+const { data } = await useInspiraciones()
+useSmoothScroll()
 
-onUnmounted(() => {
-    if (unsubscribeCallbacks.value.inspiraciones) {
-        unsubscribeCallbacks.value.inspiraciones();
-    }
-    if (unsubscribeCallbacks.value.colores) {
-        unsubscribeCallbacks.value.colores();
-    }
-});
+const POR_TANDA = 24
 
-onMounted(async () => {
-    isLoading.value = true;
-    try {
-        await Promise.all([
-            inspiracionesStore.fetchInspiraciones(),
-            coloresStore.fetchColores()
-        ]);
+const colorActivo = ref('')
+const cantidad = ref(POR_TANDA)
 
-        unsubscribeCallbacks.value.inspiraciones = inspiracionesStore.setupRealtimeUpdates();
-        unsubscribeCallbacks.value.colores = coloresStore.setupRealtimeUpdates();
-    } catch (error) {
-        console.error('Error al cargar datos:', error);
-        $toast?.error('No se pudieron cargar las inspiraciones');
-    } finally {
-        isLoading.value = false;
-    }
-});
+const activo = computed(() => data.value.colores.find((color) => color.id === colorActivo.value))
 
-const inspiraciones = computed(() => {
-    return inspiracionesStore.getInspiraciones;
-});
+const filtradas = computed(() => {
+  if (!colorActivo.value) return data.value.inspiraciones
+  return data.value.inspiraciones.filter((inspiracion) => inspiracion.colores.includes(colorActivo.value))
+})
 
-const coloresOptions = computed(() => {
-    return coloresStore.getColoresAsOptions;
-});
+const visibles = computed(() => filtradas.value.slice(0, cantidad.value))
 
-const ordenarColoresPorPosicion = (colores) => {
-    return [...colores].sort((a, b) => a.posicion - b.posicion);
-};
+function toggleColor(id) {
+  colorActivo.value = colorActivo.value === id ? '' : id
+  if (colorActivo.value) track('filtro_color', { color: activo.value?.nombre })
+  cantidad.value = POR_TANDA
+}
 
-const filtrarPorColor = async (color) => {
-    if (colorSeleccionado.value === color.value) {
-        return limpiarFiltro();
-    }
-
-    isLoading.value = true;
-    try {
-        colorSeleccionado.value = color.value;
-        await inspiracionesStore.fetchInspiracionesPorColor(color.value);
-    } catch (error) {
-        console.error('Error al filtrar por color:', error);
-        $toast?.error(`Error al filtrar por color: ${error.message}`);
-    } finally {
-        isLoading.value = false;
-    }
-};
-
-const limpiarFiltro = async () => {
-    isLoading.value = true;
-    try {
-        colorSeleccionado.value = null;
-        await inspiracionesStore.fetchInspiraciones();
-    } catch (error) {
-        console.error('Error al limpiar filtro:', error);
-        $toast?.error(`Error al limpiar filtro: ${error.message}`);
-    } finally {
-        isLoading.value = false;
-    }
-};
+function nombresDeColores(inspiracion) {
+  const nombres = data.value.colores.filter((color) => inspiracion.colores.includes(color.id)).map((color) => color.nombre.toLowerCase())
+  return nombres.length ? `, en ${nombres.join(' y ')}` : ''
+}
 </script>

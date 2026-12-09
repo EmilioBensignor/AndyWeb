@@ -1,196 +1,107 @@
 <template>
-    <DefaultSection
-        class="obras-section h-[200vh] md:h-[250vh] xl:h-[280vh] bg-gradient-to-t from-[rgba(25,25,25,0)] from-0% to-[rgba(25,25,25,1)] to-10% md:to-5% px-5 md:px-10 xl:px-20 2xl:px-32 -mb-56 md:-mb-80">
-        <DefaultContent class="h-full relative pt-52 md:pt-60 xl:pt-72">
-            <h2
-                class="sticky top-[50%] md:top-[60%] text-center text-4xl md:text-6xl font-semibold text-light -translate-y-1/2 pb-52 md:pb-60 xl:pb-72">
-                MIS OBRAS
-            </h2>
-            <div class="w-full absolute inset-0 h-full">
-                <!-- Envolver las animaciones en ClientOnly -->
-                <ClientOnly>
-                    <NuxtLink v-for="(card, index) in cards" :key="index" :to="getCardLink(card)"
-                        :ref="el => setCardRef(el, index)"
-                        :class="['w-full max-w-[180px] md:max-w-[250px] 2xl:max-w-[360px] md:h-[340px] 2xl:h-[420px] absolute translate-y-[200px]',
-                            index === 0 ? 'left-0 top-[30vh]' : index === 1 ? 'right-0 top-[80vh] md:top-[90vh] xl:top-[100vh]' : 'left-0 top-[130vh] md:top-[150vh] xl:top-[170vh] xl:left-0 xl:right-0 xl:mx-auto']">
-                        <div class="h-full bg-light rounded-[20px] preserve-3d perspective-800">
-                            <NuxtImg :src="`/images/categorias/${card.img}-Andy-Loisch.webp`"
-                                :alt="`${card.title} Andy Loisch`"
-                                class="w-full h-full md:max-h-[260px] 2xl:max-h-[340px] rounded-t-[20px] object-cover" />
-                            <div class="py-6 text-center">
-                                <h3 class="md:text-2xl 2xl:text-3xl font-medium text-secondary">{{ card.title }}</h3>
-                            </div>
-                        </div>
-                    </NuxtLink>
-
-                    <!-- Placeholder para SSR -->
-                    <template #fallback>
-                        <NuxtLink v-for="(card, index) in cards" :key="`fallback-${index}`" :to="getCardLink(card)"
-                            :class="['w-full max-w-[180px] md:max-w-[250px] 2xl:max-w-[360px] md:h-[340px] 2xl:h-[420px] absolute translate-y-[200px]',
-                                index === 0 ? 'left-0 top-[30vh]' : index === 1 ? 'right-0 top-[80vh] md:top-[90vh] xl:top-[100vh]' : 'left-0 top-[130vh] md:top-[150vh] xl:top-[170vh] xl:left-0 xl:right-0 xl:mx-auto']">
-                            <div class="h-full bg-light rounded-[20px]">
-                                <NuxtImg :src="`/images/categorias/${card.img}-Andy-Loisch.webp`"
-                                    :alt="`${card.title} Andy Loisch`"
-                                    class="w-full h-full md:max-h-[260px] 2xl:max-h-[340px] rounded-t-[20px] object-cover" />
-                                <div class="py-6 text-center">
-                                    <h3 class="md:text-2xl 2xl:text-3xl font-medium text-secondary">{{ card.title }}
-                                    </h3>
-                                </div>
-                            </div>
-                        </NuxtLink>
-                    </template>
-                </ClientOnly>
+  <section ref="rootRef" class="relative gutter pt-28 md:pt-44 pb-24 md:pb-36">
+    <i data-stitch data-no-loop data-vertical class="absolute top-0 right-5 md:right-10" />
+    <div class="max-w-sitio relative mx-auto">
+      <i data-stitch data-no-loop data-vertical class="lg:hidden absolute top-0 left-0" />
+      <i data-stitch data-no-loop class="lg:hidden absolute bottom-0 left-0" />
+      <ul class="group/list pl-8 md:pl-24" @pointerleave="activeIndex = -1">
+        <li v-for="(categoria, index) in categorias" :key="categoria.slug">
+          <NuxtLink :to="`/${categoria.slug}`"
+            class="group flex justify-between items-center gap-4 md:gap-8 border-t border-dark/15 pointer-fine:group-hover/list:opacity-30 pointer-fine:hover:opacity-100! transition-opacity duration-300 lg:pr-16 py-6 md:py-10"
+            @pointerenter="activeIndex = index" @focus="activeIndex = index">
+            <div v-if="categoria.imagen" class="size-20 shrink-0 pointer-fine:hidden overflow-hidden">
+              <img :src="categoria.imagen" :alt="`${categoria.nombre}, obra de Andy Loisch`" loading="lazy" decoding="async" class="size-full object-cover" :style="foco(categoria.recorte)">
             </div>
-        </DefaultContent>
-    </DefaultSection>
+            <div class="min-w-0 flex-1 flex flex-col lg:flex-row lg:justify-between lg:items-center gap-2 lg:gap-8">
+              <h3 class="min-w-0 font-serif text-4xl sm:text-5xl md:text-7xl xl:text-8xl font-light leading-none tracking-tight group-hover:text-primary transition-[color,translate] duration-300 ease-out pointer-fine:group-hover:translate-x-4">{{ categoria.nombre }}</h3>
+              <p class="shrink-0 lg:text-right eyebrow opacity-60">{{ label(categoria.cantidad) }}</p>
+            </div>
+          </NuxtLink>
+        </li>
+      </ul>
+    </div>
+    <i data-stitch data-no-loop data-no-wave class="max-lg:hidden absolute bottom-0 right-[48%]" />
+    <div ref="previewRef" class="size-80 xl:size-112 hidden pointer-fine:block fixed top-0 left-0 z-40 pointer-events-none" aria-hidden="true">
+      <template v-for="(categoria, index) in categorias" :key="categoria.slug">
+        <div v-if="categoria.imagen" class="size-full flex justify-center items-center absolute inset-0 transition-[opacity,scale] duration-300 ease-out"
+          :class="activeIndex === index ? 'opacity-100 scale-100' : 'opacity-0 scale-90'">
+          <div class="max-w-full max-h-full overflow-hidden shadow-[0_24px_30px_-10px_rgba(25,25,25,0.35)]"
+            :style="{ aspectRatio: categoria.recorte?.aspect || categoria.aspect, [(categoria.recorte?.aspect || categoria.aspect) >= 1 ? 'width' : 'height']: '100%' }">
+            <img :src="categoria.imagen" alt="" decoding="async" class="size-full object-cover" :style="foco(categoria.recorte)">
+          </div>
+        </div>
+      </template>
+    </div>
+  </section>
 </template>
 
 <script setup>
-import { ROUTE_NAMES } from '~/constants/ROUTE_NAMES';
+import { CATEGORIAS } from '~/constants/CATEGORIAS'
 
-const { $gsap, $ScrollTrigger } = useNuxtApp()
+const props = defineProps({
+  obras: { type: Array, default: () => [] },
+})
 
-// Mapeo de categorías para query params (usando los UUIDs de tu DB)
-const categoryMapping = {
-    "PEQUEÑO FORMATO": "pequeno-formato",
-    "GRAN FORMATO": "gran-formato",
-    "OBJETOS": "objetos"
+const MAX_TILT = 10
+const PREVIEW_OFFSET = 200
+
+const rootRef = ref(null)
+const previewRef = ref(null)
+const activeIndex = ref(-1)
+
+let ctx = null
+let disposed = false
+let moveX = null
+let moveY = null
+let tilt = null
+let lastX = 0
+let settle = null
+
+const categorias = computed(() => CATEGORIAS.map((categoria) => {
+  const propias = props.obras.filter((obra) => obra.categoriaSlug === categoria.slug)
+  const portada = propias.find((obra) => obra.portadaCategoria) || propias[0]
+  return { ...categoria, cantidad: propias.length, imagen: portada?.imagen || '/images/backgrounds/Textura-3.webp', aspect: portada?.proporcion || 1, recorte: portada?.recorteCategoria }
+}))
+
+function foco(recorte) {
+  const { zoom = 1, x = 50, y = 50 } = recorte || {}
+  return { objectPosition: `${x}% ${y}%`, scale: zoom, transformOrigin: `${x}% ${y}%` }
 }
 
-const cards = [
-    {
-        title: "PEQUEÑO FORMATO",
-        img: "Pequeno-Formato",
-        link: ROUTE_NAMES.OBRAS,
-        categoryId: "a013d08d-c2af-45e5-b667-346322b1dcca" // UUID de Pequeño formato
-    },
-    {
-        title: "GRAN FORMATO",
-        img: "Gran-Formato",
-        link: ROUTE_NAMES.OBRAS,
-        categoryId: "912a0c59-b9f1-44b4-b83a-6b858c128a47" // UUID de Gran formato
-    },
-    {
-        title: "OBJETOS",
-        img: "Objetos",
-        link: ROUTE_NAMES.OBRAS,
-        categoryId: "cb31a70a-0522-4332-8f94-7de758447551" // UUID de Objeto
-    },
-]
-
-// Función para generar el link con query parameter
-const getCardLink = (card) => {
-    const categorySlug = categoryMapping[card.title]
-    return {
-        path: card.link,
-        query: { categoria: categorySlug }
-    }
+function label(cantidad) {
+  if (!cantidad) return 'Próximamente'
+  return `${cantidad} ${cantidad === 1 ? 'obra' : 'obras'}`
 }
 
-// Referencias y manejo de ScrollTrigger
-const cardRefs = ref([])
-const scrollTriggers = ref([])
-
-const setCardRef = (el, index) => {
-    if (el) {
-        cardRefs.value[index] = el
-    }
+function onMove(event) {
+  if (!moveX) return
+  const half = previewRef.value.offsetWidth / 2
+  moveX(event.clientX - half + PREVIEW_OFFSET)
+  moveY(event.clientY - half)
+  tilt(Math.max(-MAX_TILT, Math.min(MAX_TILT, (event.clientX - lastX) * 0.6)))
+  lastX = event.clientX
+  clearTimeout(settle)
+  settle = setTimeout(() => tilt(0), 90)
 }
 
-// Solo ejecutar en cliente con un delay adicional
-const initScrollTriggers = () => {
-    if (!import.meta.client || !$gsap || !$ScrollTrigger) return
+onMounted(async () => {
+  if (prefersReducedMotion() || !hasFinePointer()) return
+  const { gsap } = await loadGsap()
+  if (disposed) return
 
-    // Doble nextTick para asegurar que todo esté renderizado
-    nextTick(() => {
-        nextTick(() => {
-            // Esperar un poco más para estar seguros
-            setTimeout(() => {
-                const validCardRefs = cardRefs.value.filter(card =>
-                    card &&
-                    card.$el && // Para componentes Vue
-                    typeof (card.$el || card).getBoundingClientRect === 'function'
-                )
-
-                if (validCardRefs.length === 0) {
-                    console.warn('[Categorias] No se encontraron referencias válidas de cards')
-                    return
-                }
-
-                console.log(`[Categorias] Inicializando ScrollTrigger para ${validCardRefs.length} cards`)
-
-                validCardRefs.forEach((cardRef, index) => {
-                    // Obtener el elemento real (puede ser un wrapper de Vue)
-                    const card = cardRef.$el || cardRef
-
-                    // ScrollTrigger para rotación
-                    const rotationTrigger = $ScrollTrigger.create({
-                        trigger: card,
-                        start: "top bottom",
-                        end: "top center",
-                        scrub: true,
-                        onUpdate: self => {
-                            const rotationY = (index % 2 === 0 ? -180 : 180) * (1 - self.progress)
-                            $gsap.to(card, {
-                                rotationY: rotationY,
-                                duration: 0.1
-                            })
-                        }
-                    })
-
-                    // ScrollTrigger para animación vertical
-                    const verticalTrigger = $ScrollTrigger.create({
-                        trigger: ".obras-section",
-                        start: "top top",
-                        end: "bottom bottom",
-                        scrub: true,
-                        onUpdate: self => {
-                            const delay = 0.1 * (index + 1)
-                            const progressCard = Math.max(0, (self.progress - delay) * 1.5)
-                            const normalizedProgress = Math.min(1, progressCard)
-
-                            $gsap.to(card, {
-                                y: 200 - (normalizedProgress * 200),
-                                duration: 0.1
-                            })
-                        }
-                    })
-
-                    scrollTriggers.value.push(rotationTrigger, verticalTrigger)
-                })
-            }, 100) // Delay adicional de 100ms
-        })
-    })
-}
-
-onMounted(() => {
-    if (import.meta.client) {
-        initScrollTriggers()
-    }
+  ctx = gsap.context(() => {
+    moveX = gsap.quickTo(previewRef.value, 'x', { duration: 0.5, ease: 'power3.out' })
+    moveY = gsap.quickTo(previewRef.value, 'y', { duration: 0.5, ease: 'power3.out' })
+    tilt = gsap.quickTo(previewRef.value, 'rotation', { duration: 0.7, ease: 'power3.out' })
+  }, rootRef.value)
+  window.addEventListener('pointermove', onMove, { passive: true })
 })
 
 onBeforeUnmount(() => {
-    if (import.meta.client && scrollTriggers.value.length > 0) {
-        scrollTriggers.value.forEach(trigger => {
-            if (trigger && typeof trigger.kill === 'function') {
-                trigger.kill()
-            }
-        })
-        scrollTriggers.value = []
-    }
-
-    if ($ScrollTrigger) {
-        $ScrollTrigger.getAll().forEach(st => st.kill())
-    }
+  disposed = true
+  clearTimeout(settle)
+  window.removeEventListener('pointermove', onMove)
+  ctx?.revert()
+  ctx = null
 })
 </script>
-
-<style scoped>
-.preserve-3d {
-    transform-style: preserve-3d;
-}
-
-.perspective-800 {
-    perspective: 800px;
-}
-</style>

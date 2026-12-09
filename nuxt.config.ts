@@ -1,16 +1,21 @@
-// https://nuxt.com/docs/api/configuration/nuxt-config
+import tailwindcss from '@tailwindcss/vite'
+
 export default defineNuxtConfig({
   compatibilityDate: '2024-11-01',
   devtools: { enabled: true },
   css: ["~/assets/main.css"],
+  app: {
+    head: {
+      meta: [
+        { name: 'viewport', content: 'width=device-width, initial-scale=1, viewport-fit=cover' },
+      ],
+    },
+  },
   modules: [
     '@nuxt/image',
     '@nuxtjs/seo',
     '@nuxt/fonts',
-    '@nuxtjs/tailwindcss',
     '@nuxtjs/supabase',
-    '@pinia/nuxt',
-    '@nuxt/icon',
   ],
   supabase: {
     redirect: false,
@@ -18,40 +23,73 @@ export default defineNuxtConfig({
   fonts: {
     defaults: {
       weights: [400, 500, 600],
-    }
+    },
+    families: [
+      { name: 'Figtree', provider: 'google', weights: [400, 500, 600], global: true },
+      { name: 'Fraunces', provider: 'google', weights: ['100 900'], global: true },
+      { name: 'Bricolage Grotesque', provider: 'google', weights: ['200 800'], global: true },
+      { name: 'Caveat', provider: 'google', weights: ['400 700'], global: true },
+    ],
   },
-  icon: {
-    size: '1rem',
-    serverBundle: {
-      collections: ['tabler'],
-    }
+  vite: {
+    plugins: [tailwindcss()],
+    optimizeDeps: {
+      include: ['gsap', 'gsap/ScrollTrigger', 'lenis'],
+    },
   },
-  // App
+
+  $production: {
+    routeRules: {
+      '/': { swr: 600 },
+      '/bordados': { swr: 600 },
+      '/bordados/**': { swr: 600 },
+      '/ropa-intervenida': { swr: 600 },
+      '/ropa-intervenida/**': { swr: 600 },
+      '/inspiraciones': { swr: 600 },
+    },
+  },
+  routeRules: {
+    '/obras': { redirect: { to: '/bordados', statusCode: 301 } },
+    '/obras/**': { redirect: { to: '/bordados/**', statusCode: 301 } },
+  },
+  runtimeConfig: {
+    public: {
+      gaId: '',
+    },
+  },
   site: {
-    url: 'https://andyloisch.com.ar',
+    url: 'https://www.andyloisch.com.ar',
     name: 'Andy Loisch',
-    description: 'Andy Loisch es una artista textil Argentina especializada en el bordado',
+    description: 'Bordados y ropa intervenida hechos a mano por Andy Loisch en Buenos Aires.',
     defaultLocale: 'es',
   },
-  plugins: [
-    { src: '~/plugins/preload-data.js', mode: 'client' }
-  ],
-  image: {
-    screens: {
-      default: 320,
-      xxs: 480,
-      xs: 576,
-      sm: 768,
-      md: 996,
-      lg: 1200,
-      xl: 1367,
-      xxl: 1600,
-      '4k': 1921
+  schemaOrg: {
+    identity: {
+      type: 'Person',
+      name: 'Andy Loisch',
+      jobTitle: 'Artista textil',
+      image: '/images/home/Andy-Loisch-Desktop.jpg',
+      sameAs: ['https://www.instagram.com/andyloischbordados/'],
+      address: { addressLocality: 'Buenos Aires', addressCountry: 'AR' },
     },
-    domains: ['img.youtube.com', 'i.vimeocdn.com'],
-    alias: {
-      youtube: 'https://img.youtube.com',
-      vimeo: 'https://i.vimeocdn.com',
-    }
+  },
+  sitemap: {
+    sources: ['/api/__sitemap__/urls'],
+  },
+  ogImage: {
+    enabled: false,
+  },
+  image: {
+    provider: process.env.VERCEL ? 'vercel' : 'none',
+    domains: ['qbokejuhfietvfmcekaw.supabase.co'],
+    screens: {
+      xs: 320,
+      sm: 480,
+      md: 768,
+      lg: 1080,
+      xl: 1280,
+      xxl: 1440,
+      '2xl': 1920,
+    },
   },
 })
