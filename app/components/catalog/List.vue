@@ -44,8 +44,11 @@
                 </i>
                 <div class="bg-white shadow-[0_22px_36px_-14px_rgba(25,25,25,0.4)] group-hover:rotate-0 group-hover:scale-[1.03] transition-[rotate,scale] duration-300 ease-out p-2 md:p-3"
                   :class="TILTS[index % TILTS.length]">
+                  <div class="relative">
+                    <span class="absolute inset-0 bg-dark/10 animate-pulse" aria-hidden="true" />
                   <NuxtImg :src="obra.imagen" :alt="`${obra.titulo}, ${categoria.singular.toLowerCase()} de Andy Loisch`" :loading="index < 3 ? 'eager' : 'lazy'" decoding="async"
-                    sizes="50vw md:33vw lg:25vw" class="w-full object-cover" :class="obra.placeholder && 'saturate-50 opacity-80'" :style="{ aspectRatio: obra.aspect || '3 / 4' }" />
+                    sizes="50vw md:33vw lg:25vw" class="w-full relative object-cover" :class="obra.placeholder && 'saturate-50 opacity-80'" :style="{ aspectRatio: obra.aspect || '3 / 4' }" />
+                  </div>
                   <h2 class="font-mano text-2xl md:text-3xl leading-none pt-2.5">{{ obra.titulo }}</h2>
                 </div>
               </component>

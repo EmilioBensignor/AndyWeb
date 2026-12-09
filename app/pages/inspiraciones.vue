@@ -39,9 +39,10 @@
         <template v-if="visibles.length">
           <ul class="columns-2 md:columns-3 xl:columns-4 gap-3 md:gap-5 mt-14 md:mt-20">
             <li v-for="(inspiracion, index) in visibles" :key="inspiracion.id" class="break-inside-avoid mb-3 md:mb-5">
-              <button type="button" class="w-full block cursor-zoom-in" aria-label="Ampliar inspiración" @click="zoom = index">
+              <button type="button" class="w-full block relative cursor-zoom-in" aria-label="Ampliar inspiración" @click="zoom = index">
+                <span class="absolute inset-0 bg-dark/10 rounded-sm animate-pulse" aria-hidden="true" />
                 <NuxtImg :src="inspiracion.imagen" sizes="50vw md:33vw xl:25vw" :alt="`Inspiración de Andy Loisch${nombresDeColores(inspiracion)}`" width="1000" height="1333"
-                :loading="index < 8 ? 'eager' : 'lazy'" decoding="async" class="w-full h-auto block bg-dark/5 rounded-sm" />
+                :loading="index < 8 ? 'eager' : 'lazy'" decoding="async" class="w-full h-auto block relative rounded-sm" />
               </button>
             </li>
           </ul>

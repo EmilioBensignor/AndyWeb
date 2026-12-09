@@ -4,16 +4,19 @@
     <main class="gutter pt-28 md:pt-40 pb-24 md:pb-32">
       <article class="max-w-sitio grid grid-cols-1 lg:grid-cols-2 items-start gap-8 lg:gap-20 mx-auto">
         <div class="flex flex-col gap-4 order-4 lg:order-none">
-          <button type="button" class="w-max max-w-full cursor-zoom-in" :aria-label="`Ampliar foto ${activa + 1}`" @click="zoom = activa">
-            <NuxtImg :src="obra.imagenes[activa]" sizes="100vw lg:50vw" :alt="`${obra.titulo}, ${categoria.singular.toLowerCase()} de Andy Loisch${activa ? `, foto ${activa + 1}` : ''}`"
-            :width="activa ? undefined : Math.round(obra.proporcion * 3000)" :height="activa ? undefined : 3000" decoding="async" fetchpriority="high" class="w-auto max-w-full max-h-[78dvh] block shadow-[0_24px_40px_-16px_rgba(25,25,25,0.4)]" />
+          <button type="button" class="w-max max-w-full relative cursor-zoom-in" :aria-label="`Ampliar foto ${activa + 1}`" @click="zoom = activa">
+            <span class="absolute inset-0 bg-dark/10 animate-pulse" aria-hidden="true" />
+            <NuxtImg v-for="(url, index) in obra.imagenes" v-show="activa === index" :key="url" :src="url" sizes="100vw lg:50vw"
+              :alt="`${obra.titulo}, ${categoria.singular.toLowerCase()} de Andy Loisch${index ? `, foto ${index + 1}` : ''}`"
+              :width="index ? undefined : Math.round(obra.proporcion * 3000)" :height="index ? undefined : 3000" decoding="async" :fetchpriority="index ? 'low' : 'high'" class="w-auto max-w-full max-h-[78dvh] block relative shadow-[0_24px_40px_-16px_rgba(25,25,25,0.4)]" />
           </button>
           <ul v-if="obra.imagenes.length > 1" class="flex flex-wrap gap-3" aria-label="Fotos de la obra">
             <li v-for="(url, index) in obra.imagenes" :key="url">
-              <button type="button" class="size-16 md:size-20 block border-2 rounded-sm active:scale-95 transition-[border-color,scale] duration-200 cursor-pointer overflow-hidden"
+              <button type="button" class="size-16 md:size-20 block relative border-2 rounded-sm active:scale-95 transition-[border-color,scale] duration-200 cursor-pointer overflow-hidden"
                 :class="activa === index ? 'border-primary' : 'border-transparent hover:border-dark/30'"
                 :aria-label="`Ver foto ${index + 1}`" :aria-pressed="activa === index" @click="activa = index">
-                <NuxtImg :src="url" alt="" width="160" height="160" fit="cover" loading="lazy" decoding="async" class="size-full object-cover" />
+                <span class="absolute inset-0 bg-dark/10 animate-pulse" aria-hidden="true" />
+                <NuxtImg :src="url" alt="" width="160" height="160" fit="cover" loading="lazy" decoding="async" class="size-full relative object-cover" />
               </button>
             </li>
           </ul>
@@ -32,7 +35,7 @@
           </dl>
           <p v-if="obra.descripcion" class="max-w-[52ch] order-5 lg:order-none text-lg leading-relaxed whitespace-pre-line">{{ obra.descripcion }}</p>
           <NuxtLink :to="ROUTE_NAMES.INSTAGRAM" target="_blank" rel="noopener" data-evento="consultar_obra" :data-obra="obra.slug" :data-categoria="categoria.slug"
-            class="flex self-start items-center gap-4 order-6 lg:order-none bg-primary hover:bg-secondary rounded-full text-lg text-light font-medium active:scale-[0.97] transition-[background-color,scale] duration-200 ease-out px-7 py-4">
+            class="flex justify-center lg:justify-start self-start items-center gap-4 order-6 lg:order-none bg-primary hover:bg-secondary rounded-full text-lg text-light font-medium active:scale-[0.97] transition-[background-color,scale] duration-200 ease-out px-7 py-4">
             <span class="size-3 shrink-0 bg-light rounded-full" aria-hidden="true" />
             <span class="lg:hidden">Consultar</span>
             <span class="max-lg:hidden">Consultar por «{{ obra.titulo }}» en Instagram</span>

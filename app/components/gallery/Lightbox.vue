@@ -1,24 +1,30 @@
 <template>
   <Teleport to="body">
     <Transition name="lightbox">
-      <div v-if="modelValue !== null" class="h-dvh flex justify-center items-center fixed inset-0 z-70 bg-dark/95 touch-none overflow-hidden"
-        role="dialog" aria-modal="true" :aria-label="alt" data-lenis-prevent @click.self="close">
-        <img :key="images[modelValue]" :src="src(images[modelValue])" :alt="alt"
-          class="max-w-full max-h-full object-contain select-none transition-transform duration-300 ease-out p-4 md:p-12"
-          :class="zoomed ? 'scale-250 cursor-zoom-out' : 'cursor-zoom-in'" :style="{ transformOrigin: `${origin.x}% ${origin.y}%` }" draggable="false"
-          @pointerdown="onDown" @pointermove="onMove" @pointerup="onUp">
-        <button type="button" class="size-12 flex justify-center items-center absolute top-4 right-4 bg-light/10 hover:bg-light/20 rounded-full text-light active:scale-90 transition-[background-color,scale] duration-200 cursor-pointer"
-          aria-label="Cerrar" @click="close">
-          <svg class="size-4" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="m1.5 1.5 7 7M8.5 1.5l-7 7" /></svg>
-        </button>
-        <template v-if="images.length > 1 && !zoomed">
-          <button v-for="paso in [-1, 1]" :key="paso" type="button"
-            class="size-12 flex justify-center items-center absolute top-1/2 -translate-y-1/2 bg-light/10 hover:bg-light/20 rounded-full text-light active:scale-90 transition-[background-color,scale] duration-200 cursor-pointer"
-            :class="paso < 0 ? 'left-4' : 'right-4'" :aria-label="paso < 0 ? 'Foto anterior' : 'Foto siguiente'" @click="go(paso)">
-            <svg class="size-4" :class="paso < 0 && 'rotate-180'" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 1.5 3.5 3.5-3.5 3.5" /></svg>
+      <div v-if="modelValue !== null" class="h-dvh flex flex-col fixed inset-0 z-70 bg-dark text-light touch-none overflow-hidden" role="dialog" aria-modal="true" :aria-label="alt" data-lenis-prevent>
+        <div class="flex justify-end p-4">
+          <button type="button" class="size-12 flex justify-center items-center bg-light hover:bg-light/85 rounded-full text-dark active:scale-90 transition-[background-color,scale] duration-200 cursor-pointer"
+            aria-label="Cerrar" @click="close">
+            <svg class="size-4" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="m1.5 1.5 7 7M8.5 1.5l-7 7" /></svg>
           </button>
-          <p class="absolute bottom-5 left-1/2 -translate-x-1/2 text-sm text-light/70">{{ modelValue + 1 }} / {{ images.length }}</p>
-        </template>
+        </div>
+        <div class="min-h-0 flex flex-1 justify-center items-center relative px-4 md:px-12" @click.self="close">
+          <NuxtImg :key="images[modelValue]" :src="images[modelValue]" sizes="100vw" :alt="alt" draggable="false"
+            class="max-w-full max-h-full object-contain select-none transition-transform duration-300 ease-out"
+            :class="zoomed ? 'scale-250 cursor-zoom-out' : 'cursor-zoom-in'" :style="{ transformOrigin: `${origin.x}% ${origin.y}%` }"
+            @pointerdown="onDown" @pointermove="onMove" @pointerup="onUp" />
+        </div>
+        <div class="h-20 flex justify-center items-center gap-6 shrink-0">
+          <template v-if="images.length > 1 && !zoomed">
+            <button v-for="paso in [-1, 1]" :key="paso" type="button"
+              class="size-12 flex justify-center items-center bg-light hover:bg-light/85 rounded-full text-dark active:scale-90 transition-[background-color,scale] duration-200 cursor-pointer"
+              :class="paso > 0 && 'order-last'" :aria-label="paso < 0 ? 'Foto anterior' : 'Foto siguiente'" @click="go(paso)">
+              <svg class="size-4" :class="paso < 0 && 'rotate-180'" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 1.5 3.5 3.5-3.5 3.5" /></svg>
+            </button>
+            <p class="w-12 text-center text-sm text-light/70">{{ modelValue + 1 }} / {{ images.length }}</p>
+          </template>
+          <p v-else-if="zoomed" class="text-sm text-light/70">Tocá para alejar</p>
+        </div>
       </div>
     </Transition>
   </Teleport>
@@ -32,19 +38,14 @@ const props = defineProps({
 })
 const emit = defineEmits(['update:modelValue'])
 
-const img = useImage()
-
 const TAP_TOLERANCE = 6
 const ZOOM = 2.5
+const SWIPE_MIN = 50
 
 const zoomed = ref(false)
 const origin = reactive({ x: 50, y: 50 })
 let start = null
 let last = null
-
-function src(url) {
-  return img(url, { width: 1920, quality: 85 })
-}
 
 function close() {
   emit('update:modelValue', null)
@@ -86,8 +87,11 @@ function onMove(event) {
 
 function onUp(event) {
   if (!start) return
-  const moved = Math.hypot(event.clientX - start.x, event.clientY - start.y)
+  const from = start
+  const moved = Math.hypot(event.clientX - from.x, event.clientY - from.y)
   start = last = null
+  const dx = event.clientX - from.x
+  if (!zoomed.value && props.images.length > 1 && Math.abs(dx) > SWIPE_MIN && Math.abs(dx) > Math.abs(event.clientY - from.y)) return go(dx < 0 ? 1 : -1)
   if (moved > TAP_TOLERANCE) return
   if (!zoomed.value) aim(event)
   zoomed.value = !zoomed.value

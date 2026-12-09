@@ -19,8 +19,9 @@
         </i>
         <div class="bg-light shadow-[0_22px_36px_-12px_rgba(0,0,0,0.55)] group-hover:rotate-0 group-hover:scale-[1.04] transition-[rotate,scale] duration-300 ease-out p-2.5 md:p-3.5"
           :class="index % 2 ? 'rotate-3' : '-rotate-2'">
-          <div class="overflow-hidden">
-            <NuxtImg :src="obra.imagen" :alt="`${obra.titulo}, obra de Andy Loisch`" sizes="50vw md:40vw" loading="lazy" decoding="async" class="w-full md:w-auto md:max-w-none object-cover" :class="SIZE_CLASSES[sizeOf(obra)]"
+          <div class="relative overflow-hidden">
+            <span class="absolute inset-0 bg-dark/10 animate-pulse" aria-hidden="true" />
+            <NuxtImg :src="obra.imagen" :alt="`${obra.titulo}, obra de Andy Loisch`" sizes="50vw md:40vw" loading="lazy" decoding="async" class="w-full md:w-auto md:max-w-none relative object-cover" :class="SIZE_CLASSES[sizeOf(obra)]"
               :style="encuadre(obra)" />
           </div>
           <h3 class="font-mano text-xl iph:text-2xl md:text-4xl leading-none wrap-break-word pt-3">{{ obra.titulo }}</h3>
