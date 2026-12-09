@@ -4,11 +4,14 @@
     <main class="gutter pt-28 md:pt-40 pb-24 md:pb-32">
       <article class="max-w-sitio grid grid-cols-1 lg:grid-cols-2 items-start gap-8 lg:gap-20 mx-auto">
         <div class="flex flex-col gap-4 order-4 lg:order-none">
-          <button type="button" class="w-max max-w-full relative cursor-zoom-in" :aria-label="`Ampliar foto ${activa + 1}`" @click="zoom = activa">
-            <span class="absolute inset-0 bg-dark/10 animate-pulse" aria-hidden="true" />
-            <NuxtImg v-for="(url, index) in obra.imagenes" v-show="activa === index" :key="url" :src="url" sizes="100vw lg:50vw"
-              :alt="`${obra.titulo}, ${categoria.singular.toLowerCase()} de Andy Loisch${index ? `, foto ${index + 1}` : ''}`"
-              :width="index ? undefined : Math.round(obra.proporcion * 3000)" :height="index ? undefined : 3000" decoding="async" :fetchpriority="index ? 'low' : 'high'" class="w-auto max-w-full max-h-[78dvh] block relative shadow-[0_24px_40px_-16px_rgba(25,25,25,0.4)]" />
+          <button type="button" class="w-full block cursor-zoom-in" :aria-label="`Ampliar foto ${activa + 1}`" @click="zoom = activa">
+            <span class="max-w-full block relative" :class="activa && 'w-max'" :style="activa ? null : { width: `min(100%, calc(78dvh * ${obra.proporcion}))`, aspectRatio: obra.proporcion }">
+              <span class="absolute inset-0 bg-dark/10 animate-pulse" aria-hidden="true" />
+              <NuxtImg v-for="(url, index) in obra.imagenes" v-show="activa === index" :key="url" :src="url" sizes="100vw lg:50vw"
+                :alt="`${obra.titulo}, ${categoria.singular.toLowerCase()} de Andy Loisch${index ? `, foto ${index + 1}` : ''}`"
+                :width="index ? undefined : Math.round(obra.proporcion * 3000)" :height="index ? undefined : 3000" decoding="async" :fetchpriority="index ? 'low' : 'high'"
+                class="block relative shadow-[0_24px_40px_-16px_rgba(25,25,25,0.4)]" :class="index ? 'w-auto max-w-full max-h-[78dvh]' : 'size-full object-contain'" />
+            </span>
           </button>
           <ul v-if="obra.imagenes.length > 1" class="flex flex-wrap gap-3" aria-label="Fotos de la obra">
             <li v-for="(url, index) in obra.imagenes" :key="url">
