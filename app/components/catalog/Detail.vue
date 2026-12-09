@@ -2,10 +2,12 @@
   <div class="min-h-dvh bg-tela text-dark">
     <LayoutSiteHeader />
     <main class="gutter pt-28 md:pt-40 pb-24 md:pb-32">
-      <article class="max-w-sitio grid grid-cols-1 lg:grid-cols-2 items-start gap-10 lg:gap-20 mx-auto">
-        <div class="flex flex-col gap-4">
-          <NuxtImg :src="obra.imagenes[activa]" sizes="100vw lg:50vw" :alt="`${obra.titulo}, ${categoria.singular.toLowerCase()} de Andy Loisch${activa ? `, foto ${activa + 1}` : ''}`"
-            :width="activa ? undefined : Math.round(obra.proporcion * 3000)" :height="activa ? undefined : 3000" decoding="async" fetchpriority="high" class="w-auto max-w-full max-h-[78dvh] shadow-[0_24px_40px_-16px_rgba(25,25,25,0.4)]" />
+      <article class="max-w-sitio grid grid-cols-1 lg:grid-cols-2 items-start gap-8 lg:gap-20 mx-auto">
+        <div class="flex flex-col gap-4 order-4 lg:order-none">
+          <button type="button" class="w-max max-w-full cursor-zoom-in" :aria-label="`Ampliar foto ${activa + 1}`" @click="zoom = activa">
+            <NuxtImg :src="obra.imagenes[activa]" sizes="100vw lg:50vw" :alt="`${obra.titulo}, ${categoria.singular.toLowerCase()} de Andy Loisch${activa ? `, foto ${activa + 1}` : ''}`"
+            :width="activa ? undefined : Math.round(obra.proporcion * 3000)" :height="activa ? undefined : 3000" decoding="async" fetchpriority="high" class="w-auto max-w-full max-h-[78dvh] block shadow-[0_24px_40px_-16px_rgba(25,25,25,0.4)]" />
+          </button>
           <ul v-if="obra.imagenes.length > 1" class="flex flex-wrap gap-3" aria-label="Fotos de la obra">
             <li v-for="(url, index) in obra.imagenes" :key="url">
               <button type="button" class="size-16 md:size-20 block border-2 rounded-sm active:scale-95 transition-[border-color,scale] duration-200 cursor-pointer overflow-hidden"
@@ -17,26 +19,28 @@
           </ul>
         </div>
 
-        <div class="flex flex-col gap-8 lg:sticky lg:top-32">
-          <NuxtLink :to="`/${categoria.slug}`" class="w-max text-base text-dark hover:text-primary transition-colors duration-200 py-2 -my-2">
+        <div class="contents lg:flex flex-col gap-8 lg:sticky lg:top-32">
+          <NuxtLink :to="`/${categoria.slug}`" class="w-max order-1 lg:order-none text-base text-dark hover:text-primary transition-colors duration-200 py-2 -my-2">
             ← Volver a {{ categoria.nombre }}
           </NuxtLink>
-          <h1 class="font-serif text-5xl iph:text-6xl md:text-7xl mac:text-6xl font-light leading-[0.95] tracking-tight wrap-break-word">{{ obra.titulo }}</h1>
-          <dl class="grid grid-cols-2 gap-x-6 gap-y-4 border-y border-dark/15 py-5">
+          <h1 class="order-2 lg:order-none font-serif text-5xl iph:text-6xl md:text-7xl mac:text-6xl font-light leading-[0.95] tracking-tight wrap-break-word">{{ obra.titulo }}</h1>
+          <dl class="grid grid-cols-2 order-3 lg:order-none gap-x-6 gap-y-4 border-y border-dark/15 py-5">
             <div v-for="dato in datos" :key="dato.label" class="flex flex-col gap-1">
               <dt class="text-sm text-dark">{{ dato.label }}</dt>
               <dd class="text-lg font-medium">{{ dato.value }}</dd>
             </div>
           </dl>
-          <p v-if="obra.descripcion" class="max-w-[52ch] text-lg leading-relaxed whitespace-pre-line">{{ obra.descripcion }}</p>
+          <p v-if="obra.descripcion" class="max-w-[52ch] order-5 lg:order-none text-lg leading-relaxed whitespace-pre-line">{{ obra.descripcion }}</p>
           <NuxtLink :to="ROUTE_NAMES.INSTAGRAM" target="_blank" rel="noopener" data-evento="consultar_obra" :data-obra="obra.slug" :data-categoria="categoria.slug"
-            class="flex self-start items-center gap-4 bg-primary hover:bg-secondary rounded-full text-lg text-light font-medium active:scale-[0.97] transition-[background-color,scale] duration-200 ease-out px-7 py-4">
+            class="flex self-start items-center gap-4 order-6 lg:order-none bg-primary hover:bg-secondary rounded-full text-lg text-light font-medium active:scale-[0.97] transition-[background-color,scale] duration-200 ease-out px-7 py-4">
             <span class="size-3 shrink-0 bg-light rounded-full" aria-hidden="true" />
-            Consultar por «{{ obra.titulo }}» en Instagram
+            <span class="lg:hidden">Consultar</span>
+            <span class="max-lg:hidden">Consultar por «{{ obra.titulo }}» en Instagram</span>
           </NuxtLink>
         </div>
       </article>
     </main>
+    <GalleryLightbox v-model="zoom" :images="obra.imagenes" :alt="`${obra.titulo}, ${categoria.singular.toLowerCase()} de Andy Loisch`" />
     <LayoutSiteFooter />
     <LayoutSiteCursor />
   </div>
@@ -65,6 +69,7 @@ useSchemaOrg([
 ])
 
 const activa = ref(0)
+const zoom = ref(null)
 
 const datos = computed(() => [
   { label: 'Año', value: props.obra.anio },

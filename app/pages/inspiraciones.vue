@@ -9,9 +9,9 @@
             <p class="text-lg md:text-xl leading-relaxed">Viajo, descubro, observo y capturo. De acá salen las obras: texturas, colores y referencias.</p>
           </div>
           <div v-if="data.colores.length" class="flex flex-col items-center relative border-y border-dark/15 py-11">
-            <div class="max-md:max-w-57 flex flex-wrap justify-center gap-x-3 md:gap-x-5 gap-y-4" role="group" aria-label="Filtrar por color">
+            <div class="max-w-full flex justify-center gap-x-2 md:gap-x-5" role="group" aria-label="Filtrar por color">
               <button v-for="color in data.colores" :key="color.id" type="button"
-                class="w-7 md:w-8 drop-shadow-[0_6px_6px_rgba(25,25,25,0.22)] active:scale-90 transition-[translate,scale,opacity] duration-300 ease-out cursor-pointer"
+                class="w-7 md:w-8 min-w-0 drop-shadow-[0_6px_6px_rgba(25,25,25,0.22)] active:scale-90 transition-[translate,scale,opacity] duration-300 ease-out cursor-pointer"
                 :class="colorActivo === color.id ? '-translate-y-2 scale-110' : colorActivo ? 'opacity-55 hover:opacity-100 hover:-translate-y-1' : 'hover:-translate-y-1'"
                 :title="color.nombre" :aria-label="color.nombre" :aria-pressed="colorActivo === color.id" @click="toggleColor(color.id)">
                 <svg class="w-full block" viewBox="0 0 28 40" aria-hidden="true">
@@ -39,8 +39,10 @@
         <template v-if="visibles.length">
           <ul class="columns-2 md:columns-3 xl:columns-4 gap-3 md:gap-5 mt-14 md:mt-20">
             <li v-for="(inspiracion, index) in visibles" :key="inspiracion.id" class="break-inside-avoid mb-3 md:mb-5">
-              <NuxtImg :src="inspiracion.imagen" sizes="50vw md:33vw xl:25vw" :alt="`Inspiración de Andy Loisch${nombresDeColores(inspiracion)}`" width="1000" height="1333"
+              <button type="button" class="w-full block cursor-zoom-in" aria-label="Ampliar inspiración" @click="zoom = index">
+                <NuxtImg :src="inspiracion.imagen" sizes="50vw md:33vw xl:25vw" :alt="`Inspiración de Andy Loisch${nombresDeColores(inspiracion)}`" width="1000" height="1333"
                 :loading="index < 8 ? 'eager' : 'lazy'" decoding="async" class="w-full h-auto block bg-dark/5 rounded-sm" />
+              </button>
             </li>
           </ul>
           <div v-if="visibles.length < filtradas.length" class="flex justify-center mt-12 md:mt-16">
@@ -54,6 +56,7 @@
         <p v-else class="max-w-[36ch] font-serif text-3xl md:text-4xl font-light leading-tight mt-16 md:mt-24">Todavía no hay inspiraciones cargadas.</p>
       </div>
     </main>
+    <GalleryLightbox v-model="zoom" :images="visibles.map((inspiracion) => inspiracion.imagen)" alt="Inspiración de Andy Loisch" />
     <LayoutSiteFooter />
     <LayoutSiteCursor />
   </div>
@@ -77,6 +80,7 @@ const POR_TANDA = 24
 
 const colorActivo = ref('')
 const cantidad = ref(POR_TANDA)
+const zoom = ref(null)
 
 const activo = computed(() => data.value.colores.find((color) => color.id === colorActivo.value))
 

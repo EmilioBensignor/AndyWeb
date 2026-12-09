@@ -6,7 +6,9 @@
           <figure class="w-[60%] lg:w-[41%] absolute top-[14%] lg:top-[9%] left-[18%] lg:left-[23%] z-10 -rotate-3">
             <div class="bg-white shadow-[0_24px_40px_-14px_rgba(25,25,25,0.5)] p-2.5 md:p-3.5 pb-12 md:pb-16">
               <div class="relative">
-                <img src="/images/home/Andy-Loisch-Desktop.jpg" alt="Andy Loisch en su taller" loading="lazy" decoding="async" class="w-full aspect-3/4 object-cover">
+                <button type="button" class="w-full block cursor-zoom-in" aria-label="Ampliar foto de Andy Loisch" :disabled="editing" @click="zoom = 0">
+                  <NuxtImg src="/images/home/Andy-Loisch-Desktop.jpg" alt="Andy Loisch en su taller" sizes="80vw lg:40vw" loading="lazy" decoding="async" class="w-full aspect-3/4 block object-cover" />
+                </button>
                 <span class="absolute inset-1.5 md:inset-2 border-2 border-dashed border-light/80 pointer-events-none" aria-hidden="true" />
               </div>
             </div>
@@ -49,6 +51,7 @@
         <button type="button" class="bg-primary hover:bg-secondary rounded font-medium px-3 py-2" @click="save">{{ saveLabel }}</button>
       </div>
     </Teleport>
+    <GalleryLightbox v-model="zoom" :images="['/images/home/Andy-Loisch-Desktop.jpg']" alt="Andy Loisch en su taller" />
   </section>
 </template>
 
@@ -62,6 +65,7 @@ const FOCUS = ['left', 'center', 'right']
 const route = useRoute()
 
 const collageRef = ref(null)
+const zoom = ref(null)
 const strips = ref(structuredClone(CIERRE_TEXTURAS))
 const selected = ref(null)
 const dragging = ref(null)

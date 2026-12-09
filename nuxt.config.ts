@@ -31,6 +31,15 @@ export default defineNuxtConfig({
       { name: 'Caveat', provider: 'google', weights: ['400 700'], global: true },
     ],
   },
+  nitro: {
+    vercel: {
+      config: {
+        images: {
+          minimumCacheTTL: 60 * 60 * 24 * 30,
+        },
+      },
+    },
+  },
   vite: {
     plugins: [tailwindcss()],
     optimizeDeps: {

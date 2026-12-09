@@ -130,6 +130,7 @@ onBeforeUnmount(() => {
 
 <style scoped>
 .hoop {
+  will-change: transform;
   filter: drop-shadow(0 1.6vmin 2.2vmin rgb(25 25 25 / 0.35)) drop-shadow(0 0.3vmin 0.4vmin rgb(25 25 25 / 0.3));
 }
 
