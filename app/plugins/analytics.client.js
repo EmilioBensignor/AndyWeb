@@ -1,4 +1,5 @@
 const LOAD_TIMEOUT = 4000
+const TITLE_DELAY = 100
 
 export default defineNuxtPlugin((nuxtApp) => {
   const { gaId } = useRuntimeConfig().public
@@ -26,7 +27,7 @@ export default defineNuxtPlugin((nuxtApp) => {
       firstPage = false
       return
     }
-    track('page_view', { page_path: window.location.pathname, page_title: document.title })
+    setTimeout(() => track('page_view', { page_path: window.location.pathname, page_title: document.title }), TITLE_DELAY)
   })
 
   document.addEventListener('click', (event) => {
