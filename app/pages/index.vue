@@ -24,7 +24,7 @@ useSeoMeta({
   title: 'Artista textil y bordadora argentina',
   description: DESCRIPTION,
   ogDescription: DESCRIPTION,
-  ogImage: '/images/home/Andy-Loisch-OG.jpg',
+  ogImage: '/images/home/Andy-Loisch-OG-Hero.jpg',
   twitterCard: 'summary_large_image',
 })
 

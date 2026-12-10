@@ -8,7 +8,7 @@
 
 <script setup>
 useSeoMeta({
-  ogImage: '/images/home/Andy-Loisch-OG.jpg',
+  ogImage: '/images/home/Andy-Loisch-OG-Hero.jpg',
   twitterCard: 'summary_large_image',
 })
 </script>

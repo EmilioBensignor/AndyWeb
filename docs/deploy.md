@@ -80,10 +80,10 @@ Chequeos de solo lectura antes de publicar:
 
 ## 6 · GA4 y medición
 
-- [ ] `NUXT_PUBLIC_GA_ID` cargado y redeploy (es `runtimeConfig.public`, se puede pisar en runtime, pero conviene redeployar).
-- [ ] En GA4, marcar como key events `consultar_obra` y `click_instagram`.
-- [ ] Asumo: la "medición mejorada" de GA4 viene con "cambios de página según el historial del navegador" prendido. El plugin ya manda `page_view` manual en cada navegación, así que hay que apagar esa opción o se cuentan doble.
-- [ ] Probar en Tiempo real: entrar a una ficha (`view_obra`) y tocar el CTA (`consultar_obra` + `click_instagram`).
+- [x] `NUXT_PUBLIC_GA_ID` cargado y redeploy (es `runtimeConfig.public`, se puede pisar en runtime, pero conviene redeployar).
+- [x] **Hecho el 2026-12-10:** en GA4 (propiedad "Andy Web", cuenta peripeteiadigital), Admin › Eventos, marcar con la estrella `consultar_obra` y `click_instagram`. Ya llegan en Tiempo real, pero la lista de Admin los muestra recién horas después de recibirlos (hasta 24 h); hasta entonces no hay estrella.
+- [x] Asumo: la "medición mejorada" de GA4 viene con "cambios de página según el historial del navegador" prendido. El plugin ya manda `page_view` manual en cada navegación, así que hay que apagar esa opción o se cuentan doble.
+- [x] Probar en Tiempo real: entrar a una ficha (`view_obra`) y tocar el CTA (`consultar_obra` + `click_instagram`).
 - [ ] Vercel Web Analytics como respaldo (toggle en el dashboard), si Lio lo quiere.
 
 ## 7 · Commit
@@ -99,8 +99,8 @@ Revisar con `git status` que no entre ningún `.env*` (están en `.gitignore`). 
 
 ## 8 · Después de publicar
 
-- [ ] Search Console: propiedad de dominio (DNS), enviar `sitemap.xml`, inspeccionar `/`, `/bordados` y dos fichas.
-- [ ] Rich Results Test y opengraph.to sobre una ficha.
+- [x] Search Console: propiedad de dominio (DNS) y `sitemap.xml` enviado el 2026-12-10; la home ya estaba indexada y se pidió reindexar.
+- [x] Rich Results Test (migas válidas, sin errores) y opengraph sobre una ficha. La og:image de ficha es vertical a propósito: es la foto de la obra.
 - [ ] PCM publicado y probado desde el celu de Andy.
-- [ ] Auditoría SEO, performance y velocidad (skill `seo-audit`). Arrancar por `HomeCategorias`, que carga las portadas con `<img>` directo (la foto web de 3000px) en vez de `<NuxtImg>`.
+- [x] Auditoría SEO, performance y velocidad.
 - [ ] A las dos semanas: cobertura en Search Console y primeros números de `consultar_obra`.
