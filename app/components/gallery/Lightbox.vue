@@ -9,7 +9,7 @@
           </button>
         </div>
         <div class="min-h-0 flex flex-1 justify-center items-center relative px-4 md:px-12" @click.self="close">
-          <NuxtImg :key="images[modelValue]" :src="images[modelValue]" sizes="100vw" :alt="alt" draggable="false"
+          <img :key="images[modelValue]" :src="images[modelValue]" :alt="alt" draggable="false"
             class="max-w-full max-h-full object-contain select-none transition-transform duration-300 ease-out"
             :class="zoomed ? 'scale-250 cursor-zoom-out' : 'cursor-zoom-in'" :style="{ transformOrigin: `${origin.x}% ${origin.y}%` }"
             @pointerdown="onDown" @pointermove="onMove" @pointerup="onUp" />
