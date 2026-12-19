@@ -71,7 +71,7 @@ export function descripcionDeFicha(obra) {
 export async function useCategoria(slug) {
   const { data: obras } = await useObras()
   return computed(() => {
-    const lista = obras.value.filter((obra) => obra.categoriaSlug === slug && !obra.vendida)
+    const lista = obras.value.filter((obra) => obra.categoriaSlug === slug)
     return slug === 'ropa-intervenida' ? lista.reverse() : lista
   })
 }

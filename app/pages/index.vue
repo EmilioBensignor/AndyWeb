@@ -34,7 +34,7 @@ const { data: obras } = await useObras()
 useSmoothScroll()
 
 const destacadas = computed(() => {
-  const disponibles = obras.value.filter((obra) => !obra.vendida)
+  const disponibles = obras.value
   const elegidas = disponibles.filter((obra) => obra.destacada).sort((a, b) => (a.destacadaOrden ?? 999) - (b.destacadaOrden ?? 999))
   return (elegidas.length ? elegidas : disponibles).slice(0, FEATURED_COUNT)
 })
