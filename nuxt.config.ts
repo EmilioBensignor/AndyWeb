@@ -50,12 +50,12 @@ export default defineNuxtConfig({
 
   $production: {
     routeRules: {
-      '/': { swr: 600 },
-      '/bordados': { swr: 600 },
-      '/bordados/**': { swr: 600 },
-      '/ropa-intervenida': { swr: 600 },
-      '/ropa-intervenida/**': { swr: 600 },
-      '/inspiraciones': { swr: 600 },
+      '/': { isr: 600 },
+      '/bordados': { isr: 600 },
+      '/bordados/**': { isr: 600 },
+      '/ropa-intervenida': { isr: 600 },
+      '/ropa-intervenida/**': { isr: 600 },
+      '/inspiraciones': { isr: 600 },
     },
   },
   routeRules: {
